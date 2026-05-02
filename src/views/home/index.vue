@@ -59,17 +59,17 @@
         <div class="grid grid-cols-3 gap-4">
           <n-statistic-card title="年假" :value="leaveBalance.annual" suffix="天">
             <template #prefix>
-              <n-icon :component="Calendar" class="text-primary" />
+              <span class="i-fe-calendar text-primary" />
             </template>
           </n-statistic-card>
           <n-statistic-card title="病假" :value="leaveBalance.sick" suffix="天">
             <template #prefix>
-              <n-icon :component="Heart" class="text-red-500" />
+              <span class="i-fe-heart text-red-500" />
             </template>
           </n-statistic-card>
           <n-statistic-card title="事假" :value="leaveBalance.personal" suffix="天">
             <template #prefix>
-              <n-icon :component="Briefcase" class="text-blue-500" />
+              <span class="i-fe-briefcase text-blue-500" />
             </template>
           </n-statistic-card>
         </div>
@@ -163,35 +163,35 @@
       <div class="grid grid-cols-2 gap-4 md:grid-cols-5">
         <router-link to="/attendance/check-in">
           <n-button type="primary" ghost block size="large" class="h-20">
-            <n-icon :component="CheckCircle" class="text-24" />
+            <span class="i-fe-check-circle text-24" />
             <span class="ml-2">打卡管理</span>
           </n-button>
         </router-link>
 
         <router-link to="/attendance/leave-balance">
           <n-button type="info" ghost block size="large" class="h-20">
-            <n-icon :component="CalendarCheck" class="text-24" />
+            <span class="i-fe-calendar text-24" />
             <span class="ml-2">假期查询</span>
           </n-button>
         </router-link>
 
         <router-link to="/attendance/leave-request">
           <n-button type="success" ghost block size="large" class="h-20">
-            <n-icon :component="Edit" class="text-24" />
+            <span class="i-fe-edit text-24" />
             <span class="ml-2">请假申请</span>
           </n-button>
         </router-link>
 
         <router-link to="/attendance/leave-history">
           <n-button type="warning" ghost block size="large" class="h-20">
-            <n-icon :component="FileText" class="text-24" />
+            <span class="i-fe-file-text text-24" />
             <span class="ml-2">请假记录</span>
           </n-button>
         </router-link>
 
         <router-link to="/attendance/leave-approval">
           <n-button type="error" ghost block size="large" class="h-20">
-            <n-icon :component="CheckSquare" class="text-24" />
+            <span class="i-fe-check-square text-24" />
             <span class="ml-2">请假审批</span>
           </n-button>
         </router-link>
@@ -201,16 +201,6 @@
 </template>
 
 <script setup>
-import {
-  Briefcase,
-  Calendar,
-  CalendarCheck,
-  CheckCircle,
-  CheckSquare,
-  Edit,
-  FileText,
-  Heart,
-} from '@vicons/feather'
 import dayjs from 'dayjs'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useAttendanceStore, useUserStore } from '@/store'

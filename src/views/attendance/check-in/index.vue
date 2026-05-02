@@ -57,7 +57,7 @@
     <n-card title="打卡规则说明" class="mb-12">
       <n-alert type="info" :bordered="false">
         <template #icon>
-          <n-icon :component="Info" />
+          <span class="i-fe-info" />
         </template>
         <ul class="list-disc pl-6">
           <li class="mb-2">
@@ -86,7 +86,6 @@
 </template>
 
 <script setup>
-import { Info } from '@vicons/feather'
 import dayjs from 'dayjs'
 import { useMessage } from 'naive-ui'
 import { computed, h, onMounted, onUnmounted, ref } from 'vue'
