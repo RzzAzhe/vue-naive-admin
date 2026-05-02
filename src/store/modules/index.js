@@ -1,4 +1,5 @@
 export * from './app'
+export * from './attendance'
 export * from './auth'
 export * from './permission'
 export * from './router'
