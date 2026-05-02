@@ -1,11 +1,3 @@
-<!--------------------------------
- - @Author: Ronnie Zhang
- - @LastEditor: Ronnie Zhang
- - @LastEditTime: 2023/12/05 21:28:22
- - @Email: zclzone@outlook.com
- - Copyright © 2023 Ronnie Zhang(大脸怪) | https://isme.top
- --------------------------------->
-
 <template>
   <AppPage show-footer>
     <div class="flex">
@@ -14,273 +6,287 @@
           <n-avatar round :size="60" :src="userStore.avatar" class="flex-shrink-0" />
           <div class="ml-20 flex-col">
             <span class="text-20 opacity-80">
-              Hello, {{ userStore.nickName ?? userStore.username }}
+              您好，{{ userStore.nickName ?? userStore.username }}
             </span>
             <span class="mt-4 opacity-50">当前角色：{{ userStore.currentRole?.name }}</span>
           </div>
         </div>
 
         <p class="mt-28 text-14 opacity-60">
-          一个人几乎可以在任何他怀有无限热忱的事情上成功。
+          欢迎使用考勤管理系统，请遵守公司考勤制度，准时上下班。
         </p>
         <p class="mt-12 text-right text-12 opacity-40">
-          —— 查尔斯·史考伯
+          —— 考勤管理系统
         </p>
       </n-card>
-      <n-card class="ml-12 w-70%" title="✨ 欢迎使用 Vue Naive Admin 2.0">
-        <template #header-extra>
-          <a
-            class="text-highlight text-14 text-primary hover:underline hover:opacity-80"
-            href="https://isme.top"
-            target="_blank"
-          >
-            isme.top
-          </a>
-        </template>
-
-        <p class="opacity-60">
-          这是一款极简风格的后台管理模板，包含前后端解决方案，前端使用 Vite + Vue3 + Pinia +
-          Unocss，后端使用 Nestjs + TypeOrm +
-          MySql，简单易用，赏心悦目，历经十几次重构和细节打磨，诚意满满！！
-        </p>
-        <footer class="mt-12 flex items-center justify-end">
-          <n-button
-            type="primary"
-            ghost
-            tag="a"
-            href="https://isme.top"
-            target="__blank"
-          >
-            开发文档
-          </n-button>
-          <n-button
-            type="primary"
-            class="ml-12"
-            tag="a"
-            href="https://github.com/zclzone/vue-naive-admin/tree/2.x"
-            target="__blank"
-          >
-            代码仓库
-          </n-button>
-        </footer>
+      <n-card class="ml-12 w-70%" title="✨ 今日考勤状态">
+        <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
+          <n-statistic label="今日日期">
+            <template #default>
+              <span class="text-primary">{{ currentDate }}</span>
+            </template>
+          </n-statistic>
+          <n-statistic label="当前时间">
+            <template #default>
+              <span class="text-primary">{{ currentTime }}</span>
+            </template>
+          </n-statistic>
+          <n-statistic label="签到状态">
+            <template #default>
+              <span :class="checkInStatusClass">
+                {{ checkInStatusText }}
+              </span>
+            </template>
+          </n-statistic>
+          <n-statistic label="签退状态">
+            <template #default>
+              <span :class="checkOutStatusClass">
+                {{ checkOutStatusText }}
+              </span>
+            </template>
+          </n-statistic>
+        </div>
       </n-card>
     </div>
     <div class="mt-12 flex">
-      <n-card class="w-50%" title="💯 特性" segmented>
+      <n-card class="w-50%" title="💼 假期余额" segmented>
         <template #header-extra>
-          <span class="text-highlight opacity-90">👏 历经十几次重构和细节打磨</span>
+          <router-link to="/attendance/leave-balance" class="text-highlight text-14 text-primary hover:underline hover:opacity-80">
+            查看详情
+          </router-link>
         </template>
 
-        <ul class="opacity-90">
-          <li class="py-4">
-            🆒 使用
-            <b>Vue3</b>
-            主流技术栈:
-            <span class="text-highlight">Vite + Vue3 + Pinia</span>
-          </li>
-          <li class="py-4">
-            🍇 使用
-            <b>原子CSS</b>
-            框架:
-            <span class="text-highlight">Unocss</span>
-            ，优雅、轻量、易用
-          </li>
-          <li class="py-4">
-            🤹 使用主流的
-            <span class="text-highlight">iconify + unocss</span>
-            图标方案，支持自定义图标，支持动态渲染
-          </li>
-          <li class="py-4">
-            🎨 使用 Naive UI，
-            <span class="text-highlight">极致简洁的代码风格和清爽的页面设计</span>
-            ，审美在线，主题轻松定制
-          </li>
-          <li class="py-4">
-            👏 先进且易于理解的文件结构设计，多个模块之间
-            <b>零耦合</b>
-            ，单个业务模块删除不影响其他模块
-          </li>
-          <li class="py-4">
-            🚀
-            <span class="text-highlight">扁平化路由</span>
-            设计，每一个组件都可以是一个页面，告别多级路由 KeepAlive 难实现问题
-          </li>
-
-          <li class="py-4">
-            🍒
-            <span class="text-highlight">基于权限动态生成路由</span>
-            ，无需额外定义路由，
-            <span class="text-highlight">403和404可区分</span>
-            ，而不是无权限也跳404
-          </li>
-          <li class="py-4">
-            🔐 基于Redis集成
-            <span class="text-highlight">无感刷新</span>
-            ，用户登录态可控，安全与体验缺一不可
-          </li>
-          <li class="py-4">
-            ✨ 基于 Naive UI 封装
-            <span class="text-highlight">message</span>
-            全局工具方法，支持批量提醒，支持跨页面共享实例
-          </li>
-          <li class="py-4">
-            ⚡️ 基于 Naive UI 封装常用的业务组件，包含
-            <span class="text-highlight">Page</span>
-            组件、
-            <span class="text-highlight">CRUD</span>
-            表格组件及
-            <span class="text-highlight">Modal</span>
-            组件，减少大量重复性工作
-          </li>
-        </ul>
+        <div class="grid grid-cols-3 gap-4">
+          <n-statistic-card title="年假" :value="leaveBalance.annual" suffix="天">
+            <template #prefix>
+              <n-icon :component="Calendar" class="text-primary" />
+            </template>
+          </n-statistic-card>
+          <n-statistic-card title="病假" :value="leaveBalance.sick" suffix="天">
+            <template #prefix>
+              <n-icon :component="Heart" class="text-red-500" />
+            </template>
+          </n-statistic-card>
+          <n-statistic-card title="事假" :value="leaveBalance.personal" suffix="天">
+            <template #prefix>
+              <n-icon :component="Briefcase" class="text-blue-500" />
+            </template>
+          </n-statistic-card>
+        </div>
 
         <n-divider class="mb-0! mt-12!">
           <p class="text-14 opacity-60">
-            👉点击
-            <b class="mx-2 transition hover:text-primary">
-              <a href="https://isme.top" target="_blank">更多</a>
-            </b>
-            查看更多实用功能，持续开发中...
+            假期会随着请假审批通过后自动扣除
           </p>
         </n-divider>
       </n-card>
 
-      <n-card class="ml-12 w-50%" title="🛠️ 技术栈" segmented>
-        <VChart :option="skillOption" autoresize />
+      <n-card class="ml-12 w-50%" title="📋 待办事项" segmented>
+        <template #header-extra>
+          <span class="text-highlight opacity-90">需要您处理的事项</span>
+        </template>
+
+        <n-list bordered>
+          <n-list-item>
+            <n-thing>
+              <template #header>
+                <n-text>今日打卡</n-text>
+                <n-tag :type="todayCheckIn ? 'success' : 'warning'" size="small" class="ml-2">
+                  {{ todayCheckIn ? '已完成' : '待完成' }}
+                </n-tag>
+              </template>
+              <template #description>
+                <n-text depth="3">
+                  请在早上9:00前完成签到，下午6:00后完成签退
+                </n-text>
+              </template>
+              <template #action>
+                <router-link to="/attendance/check-in">
+                  <n-button text type="primary" size="small">
+                    去打卡
+                  </n-button>
+                </router-link>
+              </template>
+            </n-thing>
+          </n-list-item>
+
+          <n-list-item>
+            <n-thing>
+              <template #header>
+                <n-text>请假审批</n-text>
+                <n-tag :type="pendingLeaveCount > 0 ? 'error' : 'success'" size="small" class="ml-2">
+                  {{ pendingLeaveCount > 0 ? `${pendingLeaveCount} 条待审批` : '暂无待审批' }}
+                </n-tag>
+              </template>
+              <template #description>
+                <n-text depth="3">
+                  {{ pendingLeaveCount > 0 ? '有员工请假申请等待您的审批' : '所有请假申请已处理完毕' }}
+                </n-text>
+              </template>
+              <template v-if="pendingLeaveCount > 0" #action>
+                <router-link to="/attendance/leave-approval">
+                  <n-button text type="primary" size="small">
+                    去审批
+                  </n-button>
+                </router-link>
+              </template>
+            </n-thing>
+          </n-list-item>
+
+          <n-list-item>
+            <n-thing>
+              <template #header>
+                <n-text>我的请假</n-text>
+                <n-tag :type="myPendingLeaveCount > 0 ? 'warning' : 'info'" size="small" class="ml-2">
+                  {{ myPendingLeaveCount > 0 ? `${myPendingLeaveCount} 条审批中` : '正常' }}
+                </n-tag>
+              </template>
+              <template #description>
+                <n-text depth="3">
+                  {{ myPendingLeaveCount > 0 ? '您有请假申请正在等待审批' : '您暂无待审批的请假申请' }}
+                </n-text>
+              </template>
+              <template #action>
+                <router-link to="/attendance/leave-history">
+                  <n-button text type="primary" size="small">
+                    查看记录
+                  </n-button>
+                </router-link>
+              </template>
+            </n-thing>
+          </n-list-item>
+        </n-list>
       </n-card>
     </div>
 
-    <n-card class="mt-12" title="⚡️ 趋势" segmented>
-      <div class="h-400">
-        <VChart :option="trendOption" autoresize />
+    <n-card class="mt-12" title="⚡️ 快捷入口" segmented>
+      <div class="grid grid-cols-2 gap-4 md:grid-cols-5">
+        <router-link to="/attendance/check-in">
+          <n-button type="primary" ghost block size="large" class="h-20">
+            <n-icon :component="CheckCircle" class="text-24" />
+            <span class="ml-2">打卡管理</span>
+          </n-button>
+        </router-link>
+
+        <router-link to="/attendance/leave-balance">
+          <n-button type="info" ghost block size="large" class="h-20">
+            <n-icon :component="CalendarCheck" class="text-24" />
+            <span class="ml-2">假期查询</span>
+          </n-button>
+        </router-link>
+
+        <router-link to="/attendance/leave-request">
+          <n-button type="success" ghost block size="large" class="h-20">
+            <n-icon :component="Edit" class="text-24" />
+            <span class="ml-2">请假申请</span>
+          </n-button>
+        </router-link>
+
+        <router-link to="/attendance/leave-history">
+          <n-button type="warning" ghost block size="large" class="h-20">
+            <n-icon :component="FileText" class="text-24" />
+            <span class="ml-2">请假记录</span>
+          </n-button>
+        </router-link>
+
+        <router-link to="/attendance/leave-approval">
+          <n-button type="error" ghost block size="large" class="h-20">
+            <n-icon :component="CheckSquare" class="text-24" />
+            <span class="ml-2">请假审批</span>
+          </n-button>
+        </router-link>
       </div>
     </n-card>
   </AppPage>
 </template>
 
 <script setup>
-import { BarChart, LineChart, PieChart } from 'echarts/charts'
-import { GridComponent, LegendComponent, TooltipComponent } from 'echarts/components'
-import * as echarts from 'echarts/core'
-import { UniversalTransition } from 'echarts/features'
-import { CanvasRenderer } from 'echarts/renderers'
-import VChart from 'vue-echarts'
-import { useUserStore } from '@/store'
+import {
+  Briefcase,
+  Calendar,
+  CalendarCheck,
+  CheckCircle,
+  CheckSquare,
+  Edit,
+  FileText,
+  Heart,
+} from '@vicons/feather'
+import dayjs from 'dayjs'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { useAttendanceStore, useUserStore } from '@/store'
 
 const userStore = useUserStore()
+const attendanceStore = useAttendanceStore()
 
-echarts.use([
-  TooltipComponent,
-  GridComponent,
-  LegendComponent,
-  BarChart,
-  LineChart,
-  CanvasRenderer,
-  UniversalTransition,
-  PieChart,
-])
+const currentTime = ref(dayjs().format('HH:mm:ss'))
+const currentDate = ref(dayjs().format('YYYY年MM月DD日'))
 
-const trendOption = {
-  tooltip: {
-    trigger: 'axis',
-    axisPointer: {
-      type: 'cross',
-      crossStyle: {
-        color: '#999',
-      },
-    },
-  },
-  legend: {
-    top: '5%',
-    data: ['star', 'fork'],
-  },
-  xAxis: [
-    {
-      type: 'category',
-      data: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
-      axisPointer: {
-        type: 'shadow',
-      },
-    },
-  ],
-  yAxis: [
-    {
-      type: 'value',
-      min: 0,
-      max: 3000,
-      interval: 500,
-      axisLabel: {
-        formatter: '{value}',
-      },
-    },
-    {
-      type: 'value',
-      min: 0,
-      max: 500,
-      interval: 100,
-      axisLabel: {
-        formatter: '{value}',
-      },
-    },
-  ],
-  series: [
-    {
-      name: 'star',
-      type: 'line',
-      data: [200, 320, 520, 550, 600, 805, 888, 950, 1300, 2503, 2702, 2712],
-    },
-    {
-      name: 'fork',
-      yAxisIndex: 1,
-      type: 'bar',
-      data: [40, 72, 110, 115, 121, 175, 180, 201, 260, 398, 423, 455],
-    },
-  ],
+let timer = null
+
+function updateTime() {
+  currentTime.value = dayjs().format('HH:mm:ss')
+  currentDate.value = dayjs().format('YYYY年MM月DD日')
 }
 
-const skillOption = {
-  tooltip: {
-    trigger: 'item',
-    formatter({ name, value }) {
-      return `${name} ${value}%`
-    },
-  },
-  legend: {
-    left: 'center',
-  },
-  series: [
-    {
-      bottom: '12%',
-      type: 'pie',
-      radius: ['35%', '90%'],
-      avoidLabelOverlap: true,
-      itemStyle: {
-        borderRadius: 10,
-        borderColor: '#fff',
-        borderWidth: 2,
-      },
-      label: {
-        show: false,
-        position: 'center',
-      },
-      emphasis: {
-        label: {
-          show: true,
-          fontSize: 36,
-          fontWeight: 'bold',
-        },
-      },
-      labelLine: {
-        show: false,
-      },
-      data: [
-        { value: 38.5, name: 'Vue' },
-        { value: 37.0, name: 'JavaScript' },
-        { value: 6.5, name: 'CSS' },
-        { value: 6.2, name: 'HTML' },
-        { value: 1.8, name: 'Other' },
-      ],
-    },
-  ],
-}
+onMounted(() => {
+  updateTime()
+  timer = setInterval(updateTime, 1000)
+})
+
+onUnmounted(() => {
+  if (timer) {
+    clearInterval(timer)
+  }
+})
+
+const leaveBalance = computed(() => attendanceStore.leaveBalance)
+const todayRecord = computed(() => attendanceStore.todayCheckIn)
+const pendingLeaveCount = computed(() => attendanceStore.pendingLeaveRequests.length)
+const myPendingLeaveCount = computed(() => {
+  return attendanceStore.pendingLeaveRequests.length
+})
+
+const todayCheckIn = computed(() => {
+  return todayRecord.value && todayRecord.value.checkInTime
+})
+
+const checkInStatusClass = computed(() => {
+  if (!todayRecord.value || !todayRecord.value.checkInTime) {
+    return 'text-orange-500'
+  }
+  if (todayRecord.value.checkInStatus === 'on_time') {
+    return 'text-green-500'
+  }
+  return 'text-red-500'
+})
+
+const checkInStatusText = computed(() => {
+  if (!todayRecord.value || !todayRecord.value.checkInTime) {
+    return '未签到'
+  }
+  if (todayRecord.value.checkInStatus === 'on_time') {
+    return '准时'
+  }
+  return '迟到'
+})
+
+const checkOutStatusClass = computed(() => {
+  if (!todayRecord.value || !todayRecord.value.checkOutTime) {
+    return 'text-gray-400'
+  }
+  if (todayRecord.value.checkOutStatus === 'on_time') {
+    return 'text-green-500'
+  }
+  return 'text-orange-500'
+})
+
+const checkOutStatusText = computed(() => {
+  if (!todayRecord.value || !todayRecord.value.checkOutTime) {
+    return '未签退'
+  }
+  if (todayRecord.value.checkOutStatus === 'on_time') {
+    return '正常'
+  }
+  return '早退'
+})
 </script>
