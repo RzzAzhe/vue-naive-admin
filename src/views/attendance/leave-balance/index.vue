@@ -9,7 +9,7 @@
           class="cursor-pointer"
         >
           <template #prefix>
-            <n-icon :component="Calendar" class="text-primary" />
+            <span class="i-fe-calendar text-primary" />
           </template>
         </n-statistic-card>
 
@@ -20,7 +20,7 @@
           class="cursor-pointer"
         >
           <template #prefix>
-            <n-icon :component="Heart" class="text-red-500" />
+            <span class="i-fe-heart text-red-500" />
           </template>
         </n-statistic-card>
 
@@ -31,7 +31,7 @@
           class="cursor-pointer"
         >
           <template #prefix>
-            <n-icon :component="Briefcase" class="text-blue-500" />
+            <span class="i-fe-briefcase text-blue-500" />
           </template>
         </n-statistic-card>
       </div>
@@ -40,7 +40,7 @@
     <n-card title="假期说明">
       <n-alert type="info" :bordered="false">
         <template #icon>
-          <n-icon :component="Info" />
+          <span class="i-fe-info" />
         </template>
         <ul class="list-disc pl-6">
           <li class="mb-2">
@@ -72,7 +72,6 @@
 </template>
 
 <script setup>
-import { Briefcase, Calendar, Heart, Info } from '@vicons/feather'
 import { PieChart } from 'echarts/charts'
 import { LegendComponent, TooltipComponent } from 'echarts/components'
 import * as echarts from 'echarts/core'
